@@ -8,6 +8,7 @@
 | الدور | الكود | كلمة المرور | يفتح |
 | --- | --- | --- | --- |
 | دكتور | `DR1001` | `123456` | `doctor/dashboard.html` |
+| دكتور الكنترول | `CT6001` | `123456` | `control/dashboard.html` |
 | شؤون الطلاب | `SA2001` | `123456` | `affairs/dashboard.html` |
 | أدمن | `AD3001` | `123456` | `admin/dashboard.html` |
 

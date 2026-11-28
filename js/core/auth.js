@@ -10,7 +10,7 @@ const Auth = (() => {
   const SEED_ACCOUNTS = [
     { code: "DR1001", password: "123456", role: "doctor",  roleLabel: "دكتور",        name: "د. سارة القحطاني", short: "س",  department: "علوم الحاسب", year: null,    status: "active", home: "doctor/dashboard.html",  email: "dr1001@uni.edu.eg" },
     { code: "DA5001", password: "123456", role: "doctor_admin", roleLabel: "دكتور مسؤول السجلات الأكاديمية", name: "د. محمد الدهش", short: "م", department: "علوم الحاسب", year: null, status: "active", home: "doctor_admin/dashboard.html", email: "da5001@uni.edu.eg" },
-    { code: "CT6001", password: "123456", role: "control", roleLabel: "دكتور الكنترول", name: "د. ياسر الكنترول", short: "ي", department: "الإدارة", year: null, status: "active", home: "control/grades.html", email: "ct6001@uni.edu.eg" },
+    { code: "CT6001", password: "123456", role: "control", roleLabel: "دكتور الكنترول", name: "د. ياسر الكنترول", short: "ي", department: "الإدارة", year: null, status: "active", home: "control/dashboard.html", email: "ct6001@uni.edu.eg" },
     { code: "SA2001", password: "123456", role: "affairs", roleLabel: "شئون الطلاب",  name: "سارة العمري",    short: "سا", department: "شئون الطلاب",    year: null,    status: "active", home: "affairs/dashboard.html", email: "sa2001@uni.edu.eg" },
     { code: "AD3001", password: "123456", role: "admin",   roleLabel: "أدمن",          name: "مدير النظام",    short: "أ",  department: null,             year: null,    status: "active", home: "admin/dashboard.html",   email: "admin@uni.edu.eg" },
     { code: "DR1002", password: "123456", role: "doctor",  roleLabel: "دكتور",        name: "د. خالد المطيري", short: "خ",  department: "الرياضيات",       year: null,    status: "active", home: "doctor/dashboard.html",  email: "dr1002@uni.edu.eg" },
@@ -22,7 +22,7 @@ const Auth = (() => {
   const ROLE_META = {
     doctor:  { label: "دكتور",       home: "doctor/dashboard.html"  },
     doctor_admin: { label: "دكتور مسؤول السجلات الأكاديمية", home: "doctor_admin/dashboard.html" },
-    control: { label: "دكتور الكنترول", home: "control/grades.html" },
+    control: { label: "دكتور الكنترول", home: "control/dashboard.html" },
     affairs: { label: "شئون الطلاب", home: "affairs/dashboard.html" },
     admin:   { label: "أدمن",         home: "admin/dashboard.html"   },
     student: { label: "طالب",         home: "student/dashboard.html" },
