@@ -229,14 +229,18 @@ const GTYPES = [
   { value: "ORL", label: "شفوي" },
   { value: "fin", label: "الفاينل" },
 ];
-const GMAX = { mid: 20, work: 30, fin: 50 };
-function gradesPage(view, _p, q) {
+const GMAX = { mid: 20, work: 30, ORL: 10, fin: 50 };
+function gradesPage(view, options = {}, q = {}) {
+  const finalOnly = options.finalOnly === true;
+  const allowedTypes = options.allowedTypes
+    ? GTYPES.filter(type => options.allowedTypes.includes(type.value))
+    : GTYPES;
   if (!courses.length) {
     view.innerHTML = `<div class="card">${empty("لا توجد مقررات مسندة إليك حاليًا")}</div>`;
     return;
   }
   let course = q.course || "",
-    type = "",
+    type = finalOnly ? "fin" : "",
     mode = "manual",
     vals = {},
     dirty = false,
@@ -255,10 +259,18 @@ function gradesPage(view, _p, q) {
   };
   view.innerHTML =
     pageHead(
-      "رفع الدرجات",
-      "اختر المقرر أولًا ثم أدخل الدرجات أو ارفع ملف Excel",
+      finalOnly
+        ? "رفع درجات الفاينل"
+        : options.allowedTypes
+          ? "رفع درجات المقررات"
+          : "رفع الدرجات",
+      finalOnly
+        ? "اختر المقرر ثم أدخل درجات الفاينل أو ارفع ملف Excel"
+        : options.allowedTypes
+          ? "اختر المقرر ثم أدخل درجات الميدتيرم أو الشفوي"
+        : "اختر المقرر أولًا ثم أدخل الدرجات أو ارفع ملف Excel",
     ) +
-    `<div class="card"><div class="grid g3">${field("المقرر", '<div id="d-c"></div>', "c")}${field("نوع الدرجات", '<div id="d-t"></div>', "t")}${field("الفصل الدراسي", '<div id="d-s"></div>', "s")}</div></div><div style="height:16px"></div><div class="card" id="body"></div>`;
+    `<div class="card"><div class="grid ${finalOnly ? "g2" : "g3"}">${field("المقرر", '<div id="d-c"></div>', "c")}${finalOnly ? "" : field("نوع الدرجات", '<div id="d-t"></div>', "t")}${field("الفصل الدراسي", '<div id="d-s"></div>', "s")}</div></div><div style="height:16px"></div><div class="card" id="body"></div>`;
   const ddC = createDropdown($("#d-c", view), {
     value: course,
     options: courseOptions(),
@@ -279,17 +291,19 @@ function gradesPage(view, _p, q) {
       } else pickCourse(v);
     },
   });
-  const ddT = createDropdown($("#d-t", view), {
-    options: GTYPES,
-    placeholder: "اختر النوع",
-    disabled: !course,
-    onChange: (v) => {
-      type = v;
-      vals = {};
-      dirty = false;
-      body();
-    },
-  });
+  const ddT = finalOnly
+    ? null
+    : createDropdown($("#d-t", view), {
+        options: allowedTypes,
+        placeholder: "اختر النوع",
+        disabled: !course,
+        onChange: (v) => {
+          type = v;
+          vals = {};
+          dirty = false;
+          body();
+        },
+      });
   const ddS = createDropdown($("#d-s", view), {
     value: "1",
     disabled: !course,
@@ -302,7 +316,7 @@ function gradesPage(view, _p, q) {
     course = v;
     vals = {};
     dirty = false;
-    ddT.disable(false);
+    if (ddT) ddT.disable(false);
     ddS.disable(false);
     body();
   }
@@ -445,7 +459,7 @@ function gradesPage(view, _p, q) {
       });
   }
   if (course) {
-    ddT.disable(false);
+    if (ddT) ddT.disable(false);
     ddS.disable(false);
   }
   body();

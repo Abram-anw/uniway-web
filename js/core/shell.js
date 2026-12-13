@@ -1,8 +1,8 @@
 function accountNotificationSeeds(user) {
   const items = [];
-  if (["doctor", "doctor_admin", "control"].includes(user.role)) {
+  if (["doctor", "doctor_admin"].includes(user.role)) {
     (typeof courses === "undefined" ? [] : courses).filter(course => !course.graded).forEach(course => {
-      items.push({ id: `grade-${course.code}`, title: "مقرر يحتاج رفع الدرجات", body: `${course.name} (${course.code}) لم تُرفع درجاته بعد.`, href: "grades.html" });
+      items.push({ id: `grade-${course.code}`, title: "مقرر يحتاج رفع الدرجات", body: `${course.name} (${course.code}) لم تُرفع درجاته بعد.`, href: user.role === "doctor_admin" ? "course-grades.html" : "grades.html" });
     });
     (typeof announcements === "undefined" ? [] : announcements)
       .filter(item => !item.course || courses.some(course => course.code === item.course))
@@ -65,22 +65,10 @@ function accountNotificationSeeds(user) {
       nav.innerHTML = `
         <a href="dashboard.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2zM9 22V12h6v10"/></svg>دكتور ادمن</a>
         <a href="courses.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>مقرراتي</a>
-        <a href="grades.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>رفع الدرجات</a>
+        <a href="course-grades.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>رفع درجات المقررات</a>
+        <a href="grades.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>رفع درجات الفاينل</a>
         <a href="lectures.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>رفع محاضرة</a>
         <a href="academic-records.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z M13 2v7h7"/></svg>السجلات الأكاديمية</a>`;
-      nav.querySelectorAll("a").forEach(link => {
-        if (location.pathname.endsWith("/" + link.getAttribute("href"))) link.classList.add("on");
-      });
-      side.querySelector(".brand")?.setAttribute("href", "dashboard.html");
-    }
-  }
-
-  if (user.role === "control" && side) {
-    const nav = side.querySelector(".nav");
-    if (nav) {
-      nav.innerHTML = `
-        <a href="dashboard.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2zM9 22V12h6v10"/></svg>لوحة الكنترول</a>
-        <a href="grades.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>رفع درجات الفاينل</a>`;
       nav.querySelectorAll("a").forEach(link => {
         if (location.pathname.endsWith("/" + link.getAttribute("href"))) link.classList.add("on");
       });
