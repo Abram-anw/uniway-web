@@ -94,6 +94,8 @@ const createCourseStudents = (course, courseIndex) =>
       name: `${first[s % 12]} ${last[(s * 5 + i) % 6]}`,
       course: course.code,
       program: studyPrograms[(i + courseIndex) % studyPrograms.length],
+      phone: `010${String(10000000 + s).padStart(8, "0")}`,
+      year: course.year,
       mid: course.graded ? 12 + (s % 8) : null,
       work: course.graded ? 20 + (s % 10) : null,
       fin: null,

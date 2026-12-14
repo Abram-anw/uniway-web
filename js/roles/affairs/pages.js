@@ -409,8 +409,10 @@ const affairsStudentSearchPage = (view) => {
     cols: [
       { title: "اسم الطالب", render: (student) => student.name },
       { title: "كود الطالب", render: (student) => `<b>${student.id}</b>` },
-      { title: "المقرر", render: (student) => student.course },
+      { title: "القسم", render: (student) => student.program },
       { title: "البريد الإلكتروني", render: (student) => student.email },
+      { title: "رقم الهاتف", render: (student) => student.phone },
+      { title: "المستوى الدراسي", render: (student) => student.year },
     ],
     rows,
     search: {
@@ -434,8 +436,10 @@ const affairsStudentDetailPage = (view, [studentId]) => {
   const studentInfo = [
     { label: "اسم الطالب", value: student.name },
     { label: "كود الطالب", value: student.id },
-    { label: "المقرر", value: student.course },
+    { label: "القسم", value: student.program },
     { label: "البريد الإلكتروني", value: student.email },
+    { label: "رقم الهاتف", value: student.phone },
+    { label: "المستوى الدراسي", value: student.year },
   ];
 
   useTemplate(view, "affairs-student-detail-template");
